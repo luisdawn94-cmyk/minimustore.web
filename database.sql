@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS minimu_store CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE minimu_store;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ usuario VARCHAR(80) NOT NULL UNIQUE,
+ clave_hash VARCHAR(255) NOT NULL,
+ creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS configuracion (
+ clave VARCHAR(80) PRIMARY KEY,
+ valor TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS productos (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nombre VARCHAR(180) NOT NULL,
+ categoria VARCHAR(80) NOT NULL DEFAULT 'Carteras',
+ descripcion TEXT,
+ color VARCHAR(100),
+ material VARCHAR(100),
+ precio_usd DECIMAL(12,2) NOT NULL DEFAULT 0,
+ stock INT NOT NULL DEFAULT 0,
+ imagen VARCHAR(255),
+ destacado TINYINT(1) NOT NULL DEFAULT 0,
+ activo TINYINT(1) NOT NULL DEFAULT 1,
+ creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO configuracion (clave, valor) VALUES
+('nombre_tienda','MINIMU STORE'),
+('tasa','0'),
+('whatsapp','')
+ON DUPLICATE KEY UPDATE valor=VALUES(valor);
