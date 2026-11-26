@@ -1,0 +1,1 @@
+# minimustore.web
